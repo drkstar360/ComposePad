@@ -1,0 +1,44 @@
+[project]
+name = "composepad"
+version = "0.1.0"
+description = "ComposePad — local Ideogram 4 studio with JSON prompts and layout canvas"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "ideogram-4 @ git+https://github.com/ideogram-oss/ideogram4.git",
+    "gradio>=5.0",
+    "gradio-image-annotation>=0.5.0",
+    "torch>=2.11",
+    "pillow",
+    "numpy",
+]
+
+[project.scripts]
+composepad = "app:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.metadata]
+allow-direct-references = true
+
+[tool.hatch.build.targets.wheel]
+only-include = [
+    "app.py",
+    "main.py",
+    "brand.py",
+    "inference.py",
+    "caption_builder.py",
+    "caption_templates.py",
+    "assets/blank_1024.png",
+]
+
+# CUDA 12.6 PyTorch — matches system nvcc 12.6 and pytorch.org "cu126" wheels
+[[tool.uv.index]]
+name = "pytorch-cu126"
+url = "https://download.pytorch.org/whl/cu126"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu126" }

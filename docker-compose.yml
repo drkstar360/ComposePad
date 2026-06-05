@@ -1,0 +1,27 @@
+services:
+  composepad:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        CUDA_VERSION: ${CUDA_VERSION:-12.6.0}
+        TORCH_CUDA: ${TORCH_CUDA:-cu126}
+        TORCH_VERSION: ${TORCH_VERSION:-2.12.0}
+        PYTHON_VERSION: ${PYTHON_VERSION:-3.12}
+    image: composepad:latest
+    container_name: composepad
+    env_file:
+      - .env
+    environment:
+      GRADIO_SERVER_NAME: ${GRADIO_SERVER_NAME:-0.0.0.0}
+      GRADIO_SERVER_PORT: ${GRADIO_SERVER_PORT:-7860}
+      HF_TOKEN: ${HF_TOKEN:-}
+      HF_HOME: /app/model
+      HUGGINGFACE_HUB_CACHE: /app/model/hub
+    ports:
+      - "${GRADIO_SERVER_PORT:-7860}:${GRADIO_SERVER_PORT:-7860}"
+    volumes:
+      - ./model:/app/model
+    gpus: all
+    shm_size: "8gb"
+    restart: unless-stopped
